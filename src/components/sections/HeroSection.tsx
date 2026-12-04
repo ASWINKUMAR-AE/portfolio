@@ -71,6 +71,7 @@ const HeroSection: React.FC = () => {
             text="ASWIN KUMAR TA"
             el="h1"
             className="heading-xl text-gradient mb-6"
+            immediate
           />
           
           <motion.div

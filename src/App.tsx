@@ -39,24 +39,24 @@ const App: React.FC = () => {
       {!isMobile && <Cursor />}
       
       <AnimatePresence>
-        {isLoading ? (
-          <Loader key="loader" />
-        ) : (
-          <>
-            <Navbar />
-            <main>
-              <HeroSection />
-              <AboutSection />
-              <SkillsSection />
-              <Suspense fallback={<div className="h-screen flex items-center justify-center">Loading projects...</div>}>
-                <ProjectsSection />
-              </Suspense>
-              <ContactSection />
-            </main>
-            <Footer />
-          </>
-        )}
+        {isLoading && <Loader key="loader" />}
       </AnimatePresence>
+
+      {!isLoading && (
+        <>
+          <Navbar />
+          <main>
+            <HeroSection />
+            <AboutSection />
+            <SkillsSection />
+            <Suspense fallback={<div className="h-screen flex items-center justify-center">Loading projects...</div>}>
+              <ProjectsSection />
+            </Suspense>
+            <ContactSection />
+          </main>
+          <Footer />
+        </>
+      )}
     </>
   );
 };

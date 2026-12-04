@@ -6,13 +6,15 @@ interface AnimatedTextProps {
   el?: keyof JSX.IntrinsicElements;
   className?: string;
   once?: boolean;
+  immediate?: boolean;
 }
 
 const AnimatedText: React.FC<AnimatedTextProps> = ({
   text,
   el: Wrapper = 'h2',
   className = '',
-  once = false,
+  once = true,
+  immediate = false,
 }) => {
   // Split the text into an array of letters
   const letters = Array.from(text);
@@ -53,8 +55,9 @@ const AnimatedText: React.FC<AnimatedTextProps> = ({
       className="overflow-hidden inline-block"
       variants={container}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once }}
+      {...(immediate
+        ? { animate: 'visible' }
+        : { whileInView: 'visible', viewport: { once, amount: 0.1 } })}
     >
       <Wrapper className={className}>
         {letters.map((letter, index) => (
