@@ -6,6 +6,33 @@ import { ArrowDown } from 'lucide-react';
 import AnimatedText from '../common/AnimatedText';
 import HeroCanvas from '../three/HeroCanvas';
 
+class CanvasErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    console.warn('WebGL / Canvas error caught by boundary:', error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="absolute inset-0 bg-radial-gradient from-surface/40 to-background" />
+      );
+    }
+    return this.props.children;
+  }
+}
+
 const HeroSection: React.FC = () => {
   const { ref, inView } = useInView({
     threshold: 0.1,
@@ -21,9 +48,11 @@ const HeroSection: React.FC = () => {
         ref={canvasRef} 
         className="absolute inset-0 z-0"
       >
-        <Canvas>
-          <HeroCanvas />
-        </Canvas>
+        <CanvasErrorBoundary>
+          <Canvas>
+            <HeroCanvas />
+          </Canvas>
+        </CanvasErrorBoundary>
       </div>
       
       {/* Content */}
